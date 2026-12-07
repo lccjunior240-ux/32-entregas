@@ -3,84 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JR Gás e Água - Pedidos</title>
+  <title>JR Gás - Pedidos</title>
   <style>
     * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; padding: 16px; background: #f4f6f8; color: #1f2937; }
+    body { margin: 0; padding: 0; background: #f4f6f8; color: #1f2937; }
+    .topbar { background: #0f172a; color: #ffffff; padding: 16px; text-align: center; }
+    .topbar h1 { margin: 0; font-size: 20px; }
+    .topbar p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+    .wrap { padding: 16px; }
     .box { max-width: 480px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    h1 { margin: 0 0 4px; font-size: 20px; }
-    p.sub { margin: 0 0 16px; font-size: 13px; color: #4b5563; }
     label { display: block; margin-top: 12px; font-weight: bold; font-size: 14px; }
     input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
-    .row { display: flex; gap: 10px; }
-    .row > div { flex: 1; }
     .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
     button { padding: 13px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    .btn-combo { background: #1d4ed8; color: #ffffff; }
     .btn-1 { background: #16a34a; color: #ffffff; }
     .btn-2 { background: #0f766e; color: #ffffff; }
-    .btn-copy { background: #334155; color: #ffffff; }
+    .btn-copy { background: #0f172a; color: #ffffff; }
     .resumo { margin-top: 18px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; }
-    textarea.saida { min-height: 160px; font-size: 14px; background: #ffffff; }
+    textarea.saida { min-height: 150px; font-size: 14px; background: #ffffff; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>JR Gás e Água</h1>
-    <p class="sub">Balneário Cassino - Pedido rápido</p>
+  <div class="topbar">
+    <h1>JR Gás</h1>
+    <p>Balneário Cassino - Pedido de Gás P13</p>
+  </div>
 
-    <form id="formPedido">
-      <label for="nome">Nome do cliente</label>
-      <input type="text" id="nome" placeholder="Seu nome" required />
+  <div class="wrap">
+    <div class="box">
+      <form id="formPedido">
+        <label for="nome">Nome do cliente</label>
+        <input type="text" id="nome" placeholder="Seu nome" required />
 
-      <label for="endereco">Endereço de entrega</label>
-      <input type="text" id="endereco" placeholder="Rua, número, ponto de referência" required />
+        <label for="endereco">Endereço de entrega</label>
+        <input type="text" id="endereco" placeholder="Rua, número, ponto de referência" required />
 
-      <div class="row">
-        <div>
-          <label for="qtdGas">Gás P13</label>
-          <input type="number" id="qtdGas" min="0" value="1" />
+        <label for="qtdGas">Quantidade de gás P13</label>
+        <input type="number" id="qtdGas" min="1" value="1" />
+
+        <label for="pagamento">Pagamento</label>
+        <select id="pagamento">
+          <option value="Pix (53991640678)">Pix (53991640678)</option>
+          <option value="Dinheiro">Dinheiro</option>
+          <option value="Cartão">Cartão</option>
+        </select>
+
+        <label for="obs">Observação</label>
+        <input type="text" id="obs" placeholder="Ex: troco, portão, horário" />
+
+        <div class="btns">
+          <button type="button" class="btn-1" onclick="enviarPedido('53999099459')">
+            1. Enviar pedido para o depósito
+          </button>
+          <button type="button" class="btn-2" onclick="enviarPedido('53999089980')">
+            2. Confirmar pedido
+          </button>
         </div>
-        <div>
-          <label for="qtdAgua">Água 20L</label>
-          <input type="number" id="qtdAgua" min="0" value="0" />
+      </form>
+
+      <div class="resumo">
+        <label for="mensagemFinal">Mensagem final para WhatsApp</label>
+        <textarea id="mensagemFinal" class="saida" readonly placeholder="O valor já com desconto e a mensagem pronta aparecem aqui ao clicar em 1 ou 2."></textarea>
+        <div class="btns" style="margin-top: 10px;">
+          <button type="button" class="btn-copy" onclick="copiarMensagem()">Copiar mensagem</button>
         </div>
-      </div>
-
-      <label for="marcaAgua">Marca da água</label>
-      <select id="marcaAgua">
-        <option value="Itatiara">Itatiara</option>
-        <option value="Água da Pedra">Água da Pedra</option>
-      </select>
-
-      <label for="pagamento">Pagamento</label>
-      <select id="pagamento">
-        <option value="Pix (53991640678)">Pix (53991640678)</option>
-        <option value="Dinheiro">Dinheiro</option>
-        <option value="Cartão">Cartão</option>
-      </select>
-
-      <label for="obs">Observação</label>
-      <input type="text" id="obs" placeholder="Ex: troco, portão, horário" />
-
-      <div class="btns">
-        <button type="button" class="btn-combo" onclick="selecionarGasEAgua()">
-          Gás + Água (pedir os dois juntos)
-        </button>
-        <button type="button" class="btn-1" onclick="enviarPedido('53999099459')">
-          1. Enviar pedido para o depósito
-        </button>
-        <button type="button" class="btn-2" onclick="enviarPedido('53999089980')">
-          2. Confirmar pedido
-        </button>
-      </div>
-    </form>
-
-    <div class="resumo">
-      <label for="mensagemFinal">Mensagem final para WhatsApp</label>
-      <textarea id="mensagemFinal" class="saida" readonly placeholder="O valor com desconto do gás, a água e a mensagem pronta aparecem aqui ao clicar em 1 ou 2."></textarea>
-      <div class="btns" style="margin-top: 10px;">
-        <button type="button" class="btn-copy" onclick="copiarMensagem()">Copiar mensagem</button>
       </div>
     </div>
   </div>
@@ -91,51 +77,25 @@
     const DESCONTO_GAS = 2;
     const PRECO_GAS_FINAL = PRECO_GAS_BASE - DESCONTO_GAS; // 148
 
-    function selecionarGasEAgua() {
-      const campoGas = document.getElementById("qtdGas");
-      const campoAgua = document.getElementById("qtdAgua");
-
-      const gasAtual = parseInt(campoGas.value, 10) || 0;
-      const aguaAtual = parseInt(campoAgua.value, 10) || 0;
-
-      if (gasAtual < 1) campoGas.value = 1;
-      if (aguaAtual < 1) campoAgua.value = 1;
-
-      document.getElementById("mensagemFinal").value = montarMensagem();
-    }
-
     function montarMensagem() {
       const nome = document.getElementById("nome").value.trim() || "Não informado";
       const endereco = document.getElementById("endereco").value.trim() || "Não informado";
-      const qtdGas = parseInt(document.getElementById("qtdGas").value, 10) || 0;
-      const qtdAgua = parseInt(document.getElementById("qtdAgua").value, 10) || 0;
-      const marcaAgua = document.getElementById("marcaAgua").value;
+      const qtdGas = Math.max(1, parseInt(document.getElementById("qtdGas").value, 10) || 1);
       const pagamento = document.getElementById("pagamento").value;
       const obs = document.getElementById("obs").value.trim();
 
-      const subtotalGas = qtdGas * PRECO_GAS_FINAL;
-      const descontoAplicado = qtdGas * DESCONTO_GAS;
+      const descontoTotal = qtdGas * DESCONTO_GAS;
+      const valorFinalGas = qtdGas * PRECO_GAS_FINAL;
 
       let linhas = [
-        "JR Gás e Água - Balneário Cassino",
+        "JR Gás - Balneário Cassino",
         "Cliente: " + nome,
-        "Endereço: " + endereco
+        "Endereço: " + endereco,
+        "Gás P13: " + qtdGas + "x - R$ " + valorFinalGas + " (R$ " + PRECO_GAS_FINAL + " cada c/ R$ " + DESCONTO_GAS + " desc.)",
+        "Desconto aplicado: R$ " + descontoTotal,
+        "Total do pedido: R$ " + valorFinalGas,
+        "Pagamento: " + pagamento
       ];
-
-      if (qtdGas > 0) {
-        linhas.push("Gás P13: " + qtdGas + "x - R$ " + subtotalGas + " (R$ " + PRECO_GAS_FINAL + " cada c/ R$ " + DESCONTO_GAS + " desc.)");
-      }
-
-      if (qtdAgua > 0) {
-        linhas.push("Água 20L (" + marcaAgua + "): " + qtdAgua + "x");
-      }
-
-      if (qtdGas > 0) {
-        linhas.push("Desconto total no gás: R$ " + descontoAplicado);
-        linhas.push("Valor do gás: R$ " + subtotalGas);
-      }
-
-      linhas.push("Pagamento: " + pagamento);
 
       if (obs) {
         linhas.push("Obs.: " + obs);
