@@ -40,6 +40,16 @@
     .resumo .total { font-size: 1.08rem; font-weight: bold; color: #0b3b68; border-top: 1px solid #cbd5e1; padding-top: 8px; margin-top: 6px; margin-bottom: 0; }
     .btn-enviar { width: 100%; background: #16a34a; color: #ffffff; border: none; border-radius: 10px; padding: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; }
     .erro { display: none; margin-bottom: 10px; padding: 9px; border-radius: 8px; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; font-size: 0.84rem; font-weight: bold; }
+
+    /* Painel exclusivo do administrador (?admin=1) */
+    .admin-box { display: none; background: #f8fafc; border-top: 3px solid #0b3b68; padding: 16px; }
+    .admin-resumo { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 0.88rem; line-height: 1.55; }
+    .admin-lista { max-height: 220px; overflow-y: auto; margin-bottom: 10px; }
+    .admin-item { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; margin-bottom: 6px; }
+    .admin-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-admin-copiar { background: #0b3b68; color: #ffffff; border: none; border-radius: 8px; padding: 11px 8px; font-size: 0.84rem; font-weight: bold; cursor: pointer; }
+    .btn-admin-limpar { background: #ffffff; color: #b91c1c; border: 1.5px solid #fca5a5; border-radius: 8px; padding: 11px 8px; font-size: 0.84rem; font-weight: bold; cursor: pointer; }
+    .status-copia { display: none; margin-top: 8px; font-size: 0.82rem; font-weight: bold; color: #16a34a; text-align: center; }
   </style>
 </head>
 <body>
@@ -160,6 +170,17 @@
 
       <button type='button' class='btn-enviar' onclick='pedirZap()'>Pedir pelo WhatsApp</button>
     </div>
+
+    <div class='admin-box' id='painelAdmin'>
+      <div class='titulo'>Controle do Dia (JR Gas e Agua)</div>
+      <div class='admin-resumo' id='adminResumoTotais'></div>
+      <div class='admin-lista' id='adminListaPedidos'></div>
+      <div class='admin-botoes'>
+        <button type='button' class='btn-admin-copiar' onclick='copiarResumoDia()'>Copiar Resumo</button>
+        <button type='button' class='btn-admin-limpar' id='btnLimparAdmin' onclick='limparMovimentacao()'>Limpar Painel</button>
+      </div>
+      <div class='status-copia' id='statusCopia'>Resumo copiado! Agora cole no seu bloco de notas.</div>
+    </div>
   </div>
 
   <script>
@@ -170,6 +191,7 @@
     var CHAVE_PIX = '53991640678';
     var VALOR_GAS = 144.00;
     var DESC_PIX = 2.00;
+    var CHAVE_MOV = 'jrg_movimentacao_dia';
 
     var temGas = true;
     var temAgua = false;
@@ -177,9 +199,24 @@
     var qtdAgua = 1;
     var marcaAgua = 'Itatiara';
     var pagAtual = 'Pix';
+    var confirmarLimpeza = false;
 
     function moeda(v) {
       return 'R$ ' + v.toFixed(2).replace('.', ',');
+    }
+
+    function lerPedidos() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAVE_MOV) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function salvarPedidos(lista) {
+      try {
+        localStorage.setItem(CHAVE_MOV, JSON.stringify(lista));
+      } catch (e) {}
     }
 
     function mudarItem(tipo) {
@@ -274,6 +311,22 @@
       var unit = aplicaDesconto ? (VALOR_GAS - DESC_PIX) : VALOR_GAS;
       var totGas = temGas ? (unit * qtdGas) : 0;
       var fone = MODO_TESTE ? FONE_TESTE : FONE_EMPRESA;
+      var agora = new Date();
+      var hora = String(agora.getHours()).padStart(2, '0') + ':' + String(agora.getMinutes()).padStart(2, '0');
+
+      var lista = lerPedidos();
+      lista.unshift({
+        hora: hora,
+        nome: nome,
+        endereco: end,
+        qtdGas: temGas ? qtdGas : 0,
+        valorGas: temGas ? totGas : 0,
+        qtdAgua: temAgua ? qtdAgua : 0,
+        marcaAgua: temAgua ? marcaAgua : '',
+        pagamento: pagAtual
+      });
+      salvarPedidos(lista);
+      renderizarAdmin();
 
       var msg = 'PEDIDO JR GAS E AGUA\n';
       if (temGas) {
@@ -296,7 +349,117 @@
       window.location.href = 'https://wa.me/' + fone + '?text=' + encodeURIComponent(msg);
     }
 
+    function montarTextoResumo() {
+      var lista = lerPedidos();
+      var totalGas = 0;
+      var totalItatiara = 0;
+      var totalPedra = 0;
+      var dataHoje = new Date().toLocaleDateString('pt-BR');
+
+      for (var i = 0; i < lista.length; i++) {
+        totalGas += Number(lista[i].qtdGas || 0);
+        if (lista[i].marcaAgua === 'Itatiara') {
+          totalItatiara += Number(lista[i].qtdAgua || 0);
+        } else if (lista[i].marcaAgua === 'Agua da Pedra') {
+          totalPedra += Number(lista[i].qtdAgua || 0);
+        }
+      }
+      var totalAguas = totalItatiara + totalPedra;
+
+      var txt = 'MOVIMENTACAO JR GAS E AGUA - ' + dataHoje + '\n';
+      txt += '----------------------------------------\n';
+      txt += 'Gas P13 vendidos: ' + totalGas + ' un.\n';
+      txt += 'Aguas 20L vendidas: ' + totalAguas + ' un. (Itatiara: ' + totalItatiara + ' | Agua da Pedra: ' + totalPedra + ')\n';
+      txt += 'Total de pedidos: ' + lista.length + '\n';
+      txt += '----------------------------------------\n';
+
+      for (var j = 0; j < lista.length; j++) {
+        var p = lista[j];
+        var itens = [];
+        if (p.qtdGas > 0) itens.push(p.qtdGas + 'x Gas P13');
+        if (p.qtdAgua > 0) itens.push(p.qtdAgua + 'x Agua ' + p.marcaAgua);
+        txt += '[' + p.hora + '] ' + itens.join(' + ') + ' | ' + p.pagamento + ' | ' + p.nome + ' - ' + p.endereco + '\n';
+      }
+      return txt;
+    }
+
+    function renderizarAdmin() {
+      var painel = document.getElementById('painelAdmin');
+      if (window.location.search.indexOf('admin=1') === -1) {
+        painel.style.display = 'none';
+        return;
+      }
+      painel.style.display = 'block';
+
+      var lista = lerPedidos();
+      var totalGas = 0;
+      var totalItatiara = 0;
+      var totalPedra = 0;
+
+      for (var i = 0; i < lista.length; i++) {
+        totalGas += Number(lista[i].qtdGas || 0);
+        if (lista[i].marcaAgua === 'Itatiara') {
+          totalItatiara += Number(lista[i].qtdAgua || 0);
+        } else if (lista[i].marcaAgua === 'Agua da Pedra') {
+          totalPedra += Number(lista[i].qtdAgua || 0);
+        }
+      }
+      var totalAguas = totalItatiara + totalPedra;
+
+      document.getElementById('adminResumoTotais').innerHTML =
+        '<strong>Gas P13 vendidos:</strong> ' + totalGas + ' un.<br />' +
+        '<strong>Aguas 20L vendidas:</strong> ' + totalAguas + ' un. ' +
+        '<span style="color:#475569;">(Itatiara: ' + totalItatiara + ' | Agua da Pedra: ' + totalPedra + ')</span><br />' +
+        '<strong>Pedidos registrados:</strong> ' + lista.length;
+
+      var boxLista = document.getElementById('adminListaPedidos');
+      if (lista.length === 0) {
+        boxLista.innerHTML = '<div style="font-size:0.82rem; color:#64748b; padding:6px 0;">Nenhuma venda registrada ainda.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var j = 0; j < lista.length; j++) {
+        var p = lista[j];
+        var itens = [];
+        if (p.qtdGas > 0) itens.push(p.qtdGas + 'x Gas P13');
+        if (p.qtdAgua > 0) itens.push(p.qtdAgua + 'x Agua ' + p.marcaAgua);
+        html += '<div class="admin-item"><strong>[' + p.hora + '] ' + itens.join(' + ') + '</strong> (' + p.pagamento + ')<br />' + p.nome + ' - ' + p.endereco + '</div>';
+      }
+      boxLista.innerHTML = html;
+    }
+
+    function copiarResumoDia() {
+      var texto = montarTextoResumo();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto);
+      }
+      var status = document.getElementById('statusCopia');
+      status.style.display = 'block';
+      setTimeout(function () {
+        status.style.display = 'none';
+      }, 3500);
+    }
+
+    function limparMovimentacao() {
+      var btn = document.getElementById('btnLimparAdmin');
+      if (!confirmarLimpeza) {
+        confirmarLimpeza = true;
+        btn.textContent = 'Toque de novo p/ apagar';
+        setTimeout(function () {
+          confirmarLimpeza = false;
+          btn.textContent = 'Limpar Painel';
+        }, 4000);
+        return;
+      }
+      confirmarLimpeza = false;
+      btn.textContent = 'Limpar Painel';
+      salvarPedidos([]);
+      renderizarAdmin();
+    }
+
     atualizar();
+    renderizarAdmin();
   </script>
 </body>
 </html>
