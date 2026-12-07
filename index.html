@@ -15,40 +15,34 @@
     .titulo { font-size: 0.8rem; font-weight: bold; text-transform: uppercase; color: #0b3b68; margin: 12px 0 8px; }
     .titulo:first-child { margin-top: 0; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn { padding: 11px 8px; border-radius: 10px; border: 2px solid #cbd5e1; background: #f8fafc; font-weight: bold; font-size: 0.9rem; cursor: pointer; }
+    .btn { padding: 11px 8px; border-radius: 10px; border: 2px solid #cbd5e1; background: #f8fafc; font-weight: bold; font-size: 0.9rem; cursor: pointer; color: #0f172a; }
     .btn.ativo-gas { border-color: #f97316; background: #fff7ed; color: #9a3412; }
     .btn.ativo-agua { border-color: #0284c7; background: #f0f9ff; color: #075985; }
     .btn.ativo-marca { border-color: #0284c7; background: #0284c7; color: #ffffff; }
     .caixa { border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-top: 10px; background: #f8fafc; }
-    .linha { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .preco-antigo { font-size: 0.82rem; color: #64748b; text-decoration: line-through; text-align: right; }
-    .preco-pix { font-size: 1.15rem; font-weight: bold; color: #16a34a; text-align: right; }
-    .qtd-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
+    .qtd-box { display: flex; justify-content: space-between; align-items: center; }
     .qtd-ctrl { display: flex; align-items: center; gap: 10px; }
     .btn-qtd { width: 32px; height: 32px; border: none; border-radius: 8px; background: #0b3b68; color: #ffffff; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
     .qtd-num { font-size: 1.1rem; font-weight: bold; min-width: 22px; text-align: center; }
     .pag-lista { display: flex; flex-direction: column; gap: 8px; }
-    .pag-item { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: bold; cursor: pointer; }
+    .pag-item { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: bold; cursor: pointer; background: #ffffff; }
     .pag-item.ativo { border-color: #16a34a; background: #f0fdf4; }
     .pix-box { margin-top: 10px; background: #ecfdf5; border: 1px dashed #16a34a; border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem; }
     .btn-copiar { background: #16a34a; color: #ffffff; border: none; border-radius: 8px; padding: 7px 10px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
     .campo { margin-bottom: 10px; }
     .campo label { display: block; font-size: 0.84rem; font-weight: bold; margin-bottom: 4px; }
     .campo input { width: 100%; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #ffffff; color: #0f172a; }
-    .resumo { background: #f1f5f9; border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 0.9rem; }
-    .resumo div { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .resumo .total { font-size: 1.08rem; font-weight: bold; color: #0b3b68; border-top: 1px solid #cbd5e1; padding-top: 8px; margin-top: 6px; margin-bottom: 0; }
-    .botoes-zap { display: flex; flex-direction: column; gap: 8px; }
+    .botoes-zap { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .btn-enviar { width: 100%; background: #16a34a; color: #ffffff; border: none; border-radius: 10px; padding: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; }
     .btn-confirmar { width: 100%; background: #0b3b68; color: #ffffff; border: none; border-radius: 10px; padding: 13px; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
-    .erro { display: none; margin-bottom: 10px; padding: 9px; border-radius: 8px; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; font-size: 0.84rem; font-weight: bold; }
+    .erro { display: none; margin-top: 10px; padding: 9px; border-radius: 8px; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; font-size: 0.84rem; font-weight: bold; }
   </style>
 </head>
 <body>
   <div class='card'>
     <div class='topo'>
       <h1>JR Gas e Agua</h1>
-      <p>Entrega rapida - Cassino e Rio Grande</p>
+      <p>Entrega em todo o balneario Cassino</p>
     </div>
 
     <div class='corpo'>
@@ -59,18 +53,11 @@
       </div>
 
       <div class='caixa' id='blocoGas'>
-        <div class='linha'>
+        <div class='qtd-box'>
           <div>
             <strong>Botijao de Gas P13 (13kg)</strong><br />
             <small style='color:#64748b;'>Troca de vasilhame</small>
           </div>
-          <div id='precoGasBox'>
-            <div class='preco-antigo' id='precoCheio'>R$ 144,00</div>
-            <div class='preco-pix' id='precoAtual'>R$ 142,00</div>
-          </div>
-        </div>
-        <div class='qtd-box'>
-          <span>Quantidade de Gas:</span>
           <div class='qtd-ctrl'>
             <button type='button' class='btn-qtd' onclick='mudarQtd("gas", -1)'>-</button>
             <span class='qtd-num' id='qtdGas'>1</span>
@@ -80,19 +67,17 @@
       </div>
 
       <div class='caixa' id='blocoAgua' style='display:none; background:#f0f9ff; border-color:#0284c7;'>
-        <div class='linha'>
-          <div>
-            <strong>Agua Mineral 20L</strong><br />
-            <small style='color:#64748b;'>Escolha a marca</small>
-          </div>
+        <div style='margin-bottom:10px;'>
+          <strong>Agua Mineral 20L</strong><br />
+          <small style='color:#64748b;'>Escolha a marca</small>
         </div>
 
-        <div class='grid-2' style='margin-top:10px;'>
+        <div class='grid-2'>
           <button type='button' class='btn ativo-marca' id='btnItatiara' onclick='mudarMarca("Itatiara")'>Itatiara</button>
           <button type='button' class='btn' id='btnPedra' onclick='mudarMarca("Agua da Pedra")'>Agua da Pedra</button>
         </div>
 
-        <div class='qtd-box'>
+        <div class='qtd-box' style='margin-top:10px; padding-top:10px; border-top:1px dashed #bae6fd;'>
           <span>Quantidade de Agua:</span>
           <div class='qtd-ctrl'>
             <button type='button' class='btn-qtd' onclick='mudarQtd("agua", -1)'>-</button>
@@ -106,7 +91,7 @@
       <div class='pag-lista'>
         <div class='pag-item ativo' id='pagPix' onclick='mudarPag("Pix")'>
           <span>Pix</span>
-          <span id='seloPixGas' style='color:#16a34a; font-size:0.8rem;'>R$ 2,00 OFF no Gas</span>
+          <span style='color:#16a34a; font-size:0.8rem;'>R$ 2,00 OFF no Gas</span>
         </div>
         <div class='pag-item' id='pagCartao' onclick='mudarPag("Cartao na entrega")'>
           <span>Cartao</span>
@@ -138,24 +123,6 @@
       <div class='campo'>
         <label for='obs'>Observacao / Troco (opcional)</label>
         <input type='text' id='obs' placeholder='Ex.: Troco para R$ 200' />
-      </div>
-
-      <div class='resumo' id='blocoResumo'>
-        <div id='resGasLinha'>
-          <span id='resGasTexto'>Gas P13 (1x)</span>
-          <span id='resGasValor'>R$ 144,00</span>
-        </div>
-        <div id='resDescLinha' style='color:#16a34a; font-weight:bold;'>
-          <span>Desconto Pix no Gas</span>
-          <span id='resDescValor'>- R$ 2,00</span>
-        </div>
-        <div id='resAguaLinha' style='display:none; color:#0369a1; font-weight:bold;'>
-          <span id='resAguaTexto'>Agua 20L Itatiara (1x)</span>
-        </div>
-        <div class='total' id='resTotalLinha'>
-          <span>Total</span>
-          <span id='resTotal'>R$ 142,00</span>
-        </div>
       </div>
 
       <div class='erro' id='erroBox'>Preencha o endereco e bairro para enviar o pedido.</div>
@@ -198,14 +165,12 @@
       document.getElementById('btnAgua').className = 'btn' + (temAgua ? ' ativo-agua' : '');
       document.getElementById('blocoGas').style.display = temGas ? 'block' : 'none';
       document.getElementById('blocoAgua').style.display = temAgua ? 'block' : 'none';
-      atualizar();
     }
 
     function mudarMarca(m) {
       marcaAgua = m;
       document.getElementById('btnItatiara').className = 'btn' + (m === 'Itatiara' ? ' ativo-marca' : '');
       document.getElementById('btnPedra').className = 'btn' + (m === 'Agua da Pedra' ? ' ativo-marca' : '');
-      atualizar();
     }
 
     function mudarQtd(tipo, d) {
@@ -216,7 +181,6 @@
         qtdAgua = Math.max(1, qtdAgua + d);
         document.getElementById('qtdAgua').textContent = qtdAgua;
       }
-      atualizar();
     }
 
     function mudarPag(p) {
@@ -225,34 +189,6 @@
       document.getElementById('pagCartao').className = 'pag-item' + (p === 'Cartao na entrega' ? ' ativo' : '');
       document.getElementById('pagDinheiro').className = 'pag-item' + (p === 'Dinheiro na entrega' ? ' ativo' : '');
       document.getElementById('areaPix').style.display = p === 'Pix' ? 'flex' : 'none';
-      atualizar();
-    }
-
-    function atualizar() {
-      var semValores = temAgua;
-      var aplicaDesconto = (pagAtual === 'Pix') && temGas && !temAgua;
-      var unit = aplicaDesconto ? (VALOR_GAS - DESC_PIX) : VALOR_GAS;
-      var subGas = temGas ? (VALOR_GAS * qtdGas) : 0;
-      var desc = aplicaDesconto ? (DESC_PIX * qtdGas) : 0;
-      var totGas = subGas - desc;
-
-      document.getElementById('seloPixGas').style.display = semValores ? 'none' : 'inline';
-      document.getElementById('precoGasBox').style.display = semValores ? 'none' : 'block';
-      document.getElementById('precoCheio').style.display = aplicaDesconto ? 'block' : 'none';
-      document.getElementById('precoAtual').textContent = moeda(unit);
-
-      document.getElementById('resGasLinha').style.display = (temGas && !semValores) ? 'flex' : 'none';
-      document.getElementById('resGasTexto').textContent = 'Gas P13 (' + qtdGas + 'x)';
-      document.getElementById('resGasValor').textContent = moeda(subGas);
-
-      document.getElementById('resDescLinha').style.display = aplicaDesconto ? 'flex' : 'none';
-      document.getElementById('resDescValor').textContent = '- ' + moeda(desc);
-
-      document.getElementById('resAguaLinha').style.display = temAgua ? 'flex' : 'none';
-      document.getElementById('resAguaTexto').textContent = 'Agua 20L ' + marcaAgua + ' (' + qtdAgua + 'x)';
-
-      document.getElementById('resTotalLinha').style.display = semValores ? 'none' : 'flex';
-      document.getElementById('resTotal').textContent = moeda(totGas);
     }
 
     function copiarChave() {
@@ -273,20 +209,17 @@
       }
       erro.style.display = 'none';
 
-      var semValores = temAgua;
-      var aplicaDesconto = (pagAtual === 'Pix') && temGas && !temAgua;
-      var unit = aplicaDesconto ? (VALOR_GAS - DESC_PIX) : VALOR_GAS;
-      var totGas = temGas ? (unit * qtdGas) : 0;
-
       var fone = (destino === 'confirmar') ? FONE_CONFIRMACAO : FONE_DEPOSITO;
       var cabecalho = (destino === 'confirmar') ? 'CONFIRMACAO PEDIDO JR GAS E AGUA' : 'PEDIDO JR GAS E AGUA';
 
       var msg = cabecalho + '\n';
       if (temGas) {
-        if (semValores) {
-          msg += 'Gas P13 (13kg): ' + qtdGas + ' un.\n';
+        var unitGas = (pagAtual === 'Pix') ? (VALOR_GAS - DESC_PIX) : VALOR_GAS;
+        var totalGas = unitGas * qtdGas;
+        if (pagAtual === 'Pix') {
+          msg += 'Gas P13 (13kg): ' + qtdGas + ' un. - ' + moeda(unitGas) + ' cada no Pix (Total Gas: ' + moeda(totalGas) + ')\n';
         } else {
-          msg += 'Gas P13 (13kg): ' + qtdGas + ' un. (' + moeda(totGas) + ')\n';
+          msg += 'Gas P13 (13kg): ' + qtdGas + ' un.\n';
         }
       }
       if (temAgua) {
@@ -301,8 +234,6 @@
 
       window.location.href = 'https://wa.me/' + fone + '?text=' + encodeURIComponent(msg);
     }
-
-    atualizar();
   </script>
 </body>
 </html>
