@@ -16,11 +16,12 @@
     .row > div { flex: 1; }
     .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
     button { padding: 13px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .btn-combo { background: #1d4ed8; color: #ffffff; }
     .btn-1 { background: #16a34a; color: #ffffff; }
     .btn-2 { background: #0f766e; color: #ffffff; }
-    .btn-copy { background: #2563eb; color: #ffffff; }
+    .btn-copy { background: #334155; color: #ffffff; }
     .resumo { margin-top: 18px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; }
-    textarea.saida { min-height: 150px; font-size: 14px; background: #ffffff; }
+    textarea.saida { min-height: 160px; font-size: 14px; background: #ffffff; }
   </style>
 </head>
 <body>
@@ -63,6 +64,9 @@
       <input type="text" id="obs" placeholder="Ex: troco, portão, horário" />
 
       <div class="btns">
+        <button type="button" class="btn-combo" onclick="selecionarGasEAgua()">
+          Gás + Água (pedir os dois juntos)
+        </button>
         <button type="button" class="btn-1" onclick="enviarPedido('53999099459')">
           1. Enviar pedido para o depósito
         </button>
@@ -74,7 +78,7 @@
 
     <div class="resumo">
       <label for="mensagemFinal">Mensagem final para WhatsApp</label>
-      <textarea id="mensagemFinal" class="saida" readonly placeholder="O valor com desconto e a mensagem pronta aparecem aqui ao clicar em 1 ou 2."></textarea>
+      <textarea id="mensagemFinal" class="saida" readonly placeholder="O valor com desconto do gás, a água e a mensagem pronta aparecem aqui ao clicar em 1 ou 2."></textarea>
       <div class="btns" style="margin-top: 10px;">
         <button type="button" class="btn-copy" onclick="copiarMensagem()">Copiar mensagem</button>
       </div>
@@ -86,6 +90,19 @@
     const PRECO_GAS_BASE = 150;
     const DESCONTO_GAS = 2;
     const PRECO_GAS_FINAL = PRECO_GAS_BASE - DESCONTO_GAS; // 148
+
+    function selecionarGasEAgua() {
+      const campoGas = document.getElementById("qtdGas");
+      const campoAgua = document.getElementById("qtdAgua");
+
+      const gasAtual = parseInt(campoGas.value, 10) || 0;
+      const aguaAtual = parseInt(campoAgua.value, 10) || 0;
+
+      if (gasAtual < 1) campoGas.value = 1;
+      if (aguaAtual < 1) campoAgua.value = 1;
+
+      document.getElementById("mensagemFinal").value = montarMensagem();
+    }
 
     function montarMensagem() {
       const nome = document.getElementById("nome").value.trim() || "Não informado";
@@ -106,7 +123,7 @@
       ];
 
       if (qtdGas > 0) {
-        linhas.push("Gás P13: " + qtdGas + "x - Total c/ R$ " + DESCONTO_GAS + " desc. p/ un.: R$ " + subtotalGas + " (R$ " + PRECO_GAS_FINAL + " cada)");
+        linhas.push("Gás P13: " + qtdGas + "x - R$ " + subtotalGas + " (R$ " + PRECO_GAS_FINAL + " cada c/ R$ " + DESCONTO_GAS + " desc.)");
       }
 
       if (qtdAgua > 0) {
@@ -114,8 +131,8 @@
       }
 
       if (qtdGas > 0) {
-        linhas.push("Desconto total aplicado no gás: R$ " + descontoAplicado);
-        linhas.push("Valor final do gás: R$ " + subtotalGas);
+        linhas.push("Desconto total no gás: R$ " + descontoAplicado);
+        linhas.push("Valor do gás: R$ " + subtotalGas);
       }
 
       linhas.push("Pagamento: " + pagamento);
