@@ -2,369 +2,253 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes" />
-  <meta name="theme-color" content="#ffffff" />
-  <link rel="manifest" href="manifest-passageiro.json?v=40" />
-  <link rel="icon" type="image/png" href="icon-512.png" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
-  <title>32 Entrega — Cliente V40</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b3b68" />
+  <title>JR Gás e Água — Pedido Rápido</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #ffffff;
-      --card: #f8fafc;
-      --navy-header: linear-gradient(145deg, #0b192c 0%, #13294b 75%, #0c1e38 100%);
-      --border: #cbd5e1;
+      --navy-950: #061b30;
+      --navy-900: #0b3b68;
+      --navy-700: #155fa0;
+      --flame: #f97316;
+      --flame-dark: #ea580c;
+      --water: #38bdf8;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --card: #ffffff;
       --text: #0f172a;
-      --muted: #334155;
-      --accent: #f59e0b;
-      --green: #059669;
-      --blue: #0369a1;
-      --f-base: 19px;
-      --f-label: 18px;
-      --f-btn: 19px;
-      --f-title: 22px;
+      --muted: #64748b;
+      --border: #cbd5e1;
     }
-    body.fonte-grande {
-      --f-base: 23px;
-      --f-label: 22px;
-      --f-btn: 22px;
-      --f-title: 26px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-size: var(--f-base);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--navy-header);
-      border-bottom: 4px solid var(--accent);
+      background-color: var(--navy-950);
+      background-image:
+        radial-gradient(circle at 85% 10%, rgba(249, 115, 22, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.20), transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.5'%3E%3Ccircle cx='90' cy='90' r='54'/%3E%3Ctext x='90' y='86' text-anchor='middle' font-size='22' font-weight='800' fill='%23ffffff' fill-opacity='0.05' stroke='none'%3EJR%3C/text%3E%3Ctext x='90' y='108' text-anchor='middle' font-size='11' font-weight='700' fill='%23ffffff' fill-opacity='0.045' stroke='none'%3EGÁS %26 ÁGUA%3C/text%3E%3C/g%3E%3C/svg%3E");
+      color: var(--text);
       padding: 16px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .brand-header {
+      background: linear-gradient(145deg, var(--navy-900), var(--navy-700));
       color: #ffffff;
+      padding: 20px 18px 22px;
+      position: relative;
+      border-bottom: 4px solid var(--flame);
     }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand img {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      border: 2px solid var(--accent);
-      background: #ffffff;
-      flex-shrink: 0;
-    }
-    h1 { font-size: 21px; font-weight: 900; color: var(--accent); }
-    .subtitle { font-size: 15px; color: #e2e8f0; font-weight: 600; }
-    .header-acoes { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .btn-colar-topo {
-      background: #ffffff;
-      color: #0f172a;
-      border: 2px solid var(--accent);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 15px;
-      font-weight: 900;
+
+    .btn-gestor {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
+    }
+
+    .brand-row {
+      display: flex;
       align-items: center;
-      gap: 5px;
-      white-space: nowrap;
+      gap: 14px;
     }
-    .btn-colar-topo:active {
-      background: var(--accent);
-      color: #0f172a;
+
+    .logo-svg {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
     }
-    .btn-acess {
-      background: #ffffff;
-      color: #0f172a;
-      border: 2px solid var(--accent);
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+    }
+
+    .brand-title span.gas {
+      color: #fdba74;
+    }
+
+    .brand-title span.agua {
+      color: #7dd3fc;
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      margin-top: 5px;
+    }
+
+    .promo-strip {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 10px;
       padding: 8px 12px;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-acess.ativo {
-      background: var(--accent);
-      color: #0f172a;
-    }
-    main {
-      flex: 1;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      max-width: 720px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .box-colar-rapido {
-      display: none;
-      background: #f8fafc;
-      border: 2px solid var(--accent);
-      border-radius: 14px;
-      padding: 12px;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .box-colar-rapido.ativo {
-      display: flex;
-    }
-    .box-colar-rapido textarea {
-      width: 100%;
-      min-height: 90px;
-      padding: 12px;
-      border-radius: 10px;
-      border: 2px solid #64748b;
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 15px;
-      font-family: monospace;
-      resize: vertical;
-    }
-    .aviso-firebase {
-      display: none;
-      background: #fffbeb;
-      border: 2px solid #d97706;
-      color: #78350f;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: var(--f-label);
+      font-size: 0.82rem;
       font-weight: 700;
+      color: #fef08a;
+      text-align: center;
     }
-    .card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
+
+    .content {
       padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     }
-    .card-header {
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy-900);
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .produto-box {
+      border: 2px solid var(--navy-700);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .produto-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .produto-nome {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .produto-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .preco-box {
+      text-align: right;
+    }
+
+    .preco-cheio {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .preco-atual {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .qtd-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .qtd-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
-    .card-title { font-size: var(--f-title); font-weight: 900; color: #0f172a; }
-    label.campo-lbl {
-      font-size: var(--f-label);
-      font-weight: 900;
-      color: #0f172a;
-      margin-bottom: 6px;
-      display: block;
-    }
-    input, select {
-      width: 100%;
-      min-height: 56px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 2px solid #64748b;
-      background: #ffffff;
-      color: #0f172a;
-      font-size: var(--f-base);
-      font-weight: 700;
-    }
-    input::placeholder { color: #64748b; }
-    .btn {
-      width: 100%;
-      min-height: 58px;
-      padding: 15px 18px;
+
+    .qtd-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       border: none;
-      border-radius: 14px;
-      font-size: var(--f-btn);
-      font-weight: 900;
+      background: var(--navy-900);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
       cursor: pointer;
     }
-    .btn-sm {
-      min-height: 46px;
-      padding: 10px 14px;
-      font-size: 16px;
-      width: auto;
+
+    .qtd-valor {
+      font-size: 1.15rem;
+      font-weight: 800;
+      min-width: 24px;
+      text-align: center;
     }
-    .btn-outline {
-      background: #ffffff;
-      color: #0f172a;
-      border: 2px solid #64748b;
+
+    .field {
+      margin-bottom: 13px;
     }
-    .btn-accent {
-      background: var(--accent);
-      color: #0f172a;
-      border: 2px solid #b45309;
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
     }
-    .btn-green {
-      background: #059669;
-      color: #ffffff;
+
+    .field input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
     }
-    .status-msg { font-size: var(--f-label); font-weight: 900; color: #047857; text-align: center; min-height: 24px; }
-    .erro-msg { font-size: var(--f-label); font-weight: 900; color: #b91c1c; text-align: center; min-height: 20px; }
-    .corrida-box {
-      background: #ffffff;
-      border: 2px solid #94a3b8;
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      color: #0f172a;
+
+    .field input:focus {
+      border-color: var(--navy-700);
     }
-    .alerta-aceita {
-      background: #ecfdf5;
-      border: 2px solid #059669;
-      color: #064e3b;
-      border-radius: 12px;
-      padding: 14px;
-      font-weight: 900;
-      font-size: var(--f-label);
+
+    .pagamento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
     }
-    .chegada-destaque {
-      background: #fffbeb;
-      border: 2px solid #d97706;
-      color: #78350f;
-      border-radius: 12px;
-      padding: 14px;
-      font-weight: 900;
-      font-size: var(--f-label);
-    }
-    .pix-box {
-      background: #f0f9ff;
-      border: 2px solid #0284c7;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      color: #0c4a6e;
-    }
-    .pix-chave-linha {
+
+    .pay-option {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: #ffffff;
-      border: 2px solid #0284c7;
+      border: 1.5px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
-      font-weight: 900;
-      word-break: break-all;
-      color: #0f172a;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: 0.15s;
     }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">
-      <img src="icon-512.png" alt="32 Entrega" />
-      <div>
-        <h1>32 Entrega — Cliente</h1>
-        <div class="subtitle">V40 • Cassino &amp; Rio Grande</div>
-      </div>
-    </div>
-    <div class="header-acoes">
-      <button class="btn-colar-topo" type="button" id="btn-colar-topo" title="Colar texto ou código">
-        <span>📥</span>
-        <span id="txt-colar-topo">Colar</span>
-      </button>
-      <button class="btn-acess" type="button" id="btn-fonte-grande" aria-pressed="false">
-        Letra A+
-      </button>
-    </div>
-  </header>
 
-  <main>
-    <div class="box-colar-rapido" id="box-colar-rapido">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <strong style="font-size:15px;color:#b45309;">Área para Colar</strong>
-        <button class="btn btn-outline btn-sm" type="button" id="btn-fechar-colar">Fechar</button>
-      </div>
-      <textarea id="area-colar-texto" placeholder="Cole aqui o texto ou código da área de transferência..."></textarea>
-    </div>
-
-    <div class="aviso-firebase" id="aviso-firebase"></div>
-
-    <section class="card">
-      <div class="card-header">
-        <div class="card-title">1. Pedir Entrega</div>
-        <button class="btn btn-outline btn-sm" type="button" id="btn-ler-voz">
-          Ouvir Resumo
-        </button>
-      </div>
-
-      <div>
-        <label class="campo-lbl" for="pas-nome">Seu Nome</label>
-        <input id="pas-nome" type="text" placeholder="Como podemos te chamar?" />
-      </div>
-
-      <div>
-        <label class="campo-lbl" for="pas-origem">Onde buscar a entrega?</label>
-        <input id="pas-origem" type="text" placeholder="Digite a rua, número e bairro" />
-      </div>
-
-      <div>
-        <label class="campo-lbl" for="pas-destino">Onde entregar?</label>
-        <input id="pas-destino" type="text" placeholder="Digite o endereço de entrega (rua, número, bairro)" />
-      </div>
-
-      <div>
-        <label class="campo-lbl" for="pas-pagamento">Como você vai pagar?</label>
-        <select id="pas-pagamento">
-          <option value="Pix">Pix</option>
-          <option value="Dinheiro">Dinheiro</option>
-          <option value="Cartão">Cartão</option>
-        </select>
-      </div>
-
-      <div class="erro-msg" id="erro-rota"></div>
-
-      <button class="btn btn-accent" type="button" id="btn-solicitar-corrida">
-        Chamar Entregador
-      </button>
-      <div class="status-msg" id="msg-passageiro"></div>
-    </section>
-
-    <section class="card">
-      <div class="card-header">
-        <div class="card-title">2. Sua Entrega</div>
-        <button class="btn btn-outline btn-sm" type="button" id="btn-limpar-corrida">
-          Limpar Tela
-        </button>
-      </div>
-      <div id="box-corrida-ativa" class="corrida-box">
-        Nenhuma entrega solicitada ainda.
-      </div>
-    </section>
-  </main>
-
-  <script>
-    (function () {
-      const avisoFirebase = document.getElementById("aviso-firebase");
-      const msgPassageiro = document.getElementById("msg-passageiro");
-      const erroRota = document.getElementById("erro-rota");
-      const boxCorridaAtiva = document.getElementById("box-corrida-ativa");
-      const elNome = document.getElementById("pas-nome");
-      const elOrigem = document.getElementById("pas-origem");
-      const elDestino = document.getElementById("pas-destino");
-      const elPagamento = document.getElementById("pas-pagamento");
-      const btnSolicitar = document.getElementById("btn-solicitar-corrida");
-      const btnLimparCorrida = document.getElementById("btn-limpar-corrida");
-      const btnFonteGrande = document.getElementById("btn-fonte-grande");
-      const btnLerVoz = document.getElementById("btn-ler-voz");
-      const btnColarTopo = document.getElementById("btn-colar-topo");
-      const txtColarTopo = document.getElementById("txt-colar-topo");
-      const boxColarRapido = document.getElementById("box-colar-rapido");
-      
+    
