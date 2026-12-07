@@ -23,7 +23,6 @@
     .linha { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .preco-antigo { font-size: 0.82rem; color: #64748b; text-decoration: line-through; text-align: right; }
     .preco-pix { font-size: 1.15rem; font-weight: bold; color: #16a34a; text-align: right; }
-    .campo-valor-branco { min-width: 110px; height: 32px; background: #ffffff; border: 1.5px dashed #0284c7; border-radius: 6px; }
     .qtd-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
     .qtd-ctrl { display: flex; align-items: center; gap: 10px; }
     .btn-qtd { width: 32px; height: 32px; border: none; border-radius: 8px; background: #0b3b68; color: #ffffff; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
@@ -39,7 +38,6 @@
     .resumo { background: #f1f5f9; border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 0.9rem; }
     .resumo div { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .resumo .total { font-size: 1.08rem; font-weight: bold; color: #0b3b68; border-top: 1px solid #cbd5e1; padding-top: 8px; margin-top: 6px; margin-bottom: 0; }
-    .espaco-branco { display: inline-block; min-width: 95px; height: 22px; background: #ffffff; border: 1px dashed #94a3b8; border-radius: 5px; }
     .btn-enviar { width: 100%; background: #16a34a; color: #ffffff; border: none; border-radius: 10px; padding: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; }
     .erro { display: none; margin-bottom: 10px; padding: 9px; border-radius: 8px; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; font-size: 0.84rem; font-weight: bold; }
   </style>
@@ -64,7 +62,7 @@
             <strong>Botijao de Gas P13 (13kg)</strong><br />
             <small style='color:#64748b;'>Troca de vasilhame</small>
           </div>
-          <div>
+          <div id='precoGasBox'>
             <div class='preco-antigo' id='precoCheio'>R$ 144,00</div>
             <div class='preco-pix' id='precoAtual'>R$ 142,00</div>
           </div>
@@ -85,7 +83,6 @@
             <strong>Agua Mineral 20L</strong><br />
             <small style='color:#64748b;'>Escolha a marca</small>
           </div>
-          <div class='campo-valor-branco'></div>
         </div>
 
         <div class='grid-2' style='margin-top:10px;'>
@@ -141,7 +138,7 @@
         <input type='text' id='obs' placeholder='Ex.: Troco para R$ 200' />
       </div>
 
-      <div class='resumo'>
+      <div class='resumo' id='blocoResumo'>
         <div id='resGasLinha'>
           <span id='resGasTexto'>Gas P13 (1x)</span>
           <span id='resGasValor'>R$ 144,00</span>
@@ -152,9 +149,8 @@
         </div>
         <div id='resAguaLinha' style='display:none; color:#0369a1; font-weight:bold;'>
           <span id='resAguaTexto'>Agua 20L Itatiara (1x)</span>
-          <span class='espaco-branco'></span>
         </div>
-        <div class='total'>
+        <div class='total' id='resTotalLinha'>
           <span>Total</span>
           <span id='resTotal'>R$ 142,00</span>
         </div>
@@ -167,4 +163,140 @@
   </div>
 
   <script>
-    var F
+    var FONE_TESTE = '5553999089980';
+    var FONE_EMPRESA = '5553999099459';
+    var MODO_TESTE = true;
+
+    var CHAVE_PIX = '53991640678';
+    var VALOR_GAS = 144.00;
+    var DESC_PIX = 2.00;
+
+    var temGas = true;
+    var temAgua = false;
+    var qtdGas = 1;
+    var qtdAgua = 1;
+    var marcaAgua = 'Itatiara';
+    var pagAtual = 'Pix';
+
+    function moeda(v) {
+      return 'R$ ' + v.toFixed(2).replace('.', ',');
+    }
+
+    function mudarItem(tipo) {
+      if (tipo === 'gas') {
+        if (temGas && !temAgua) return;
+        temGas = !temGas;
+      } else {
+        if (temAgua && !temGas) return;
+        temAgua = !temAgua;
+      }
+      document.getElementById('btnGas').className = 'btn' + (temGas ? ' ativo-gas' : '');
+      document.getElementById('btnAgua').className = 'btn' + (temAgua ? ' ativo-agua' : '');
+      document.getElementById('blocoGas').style.display = temGas ? 'block' : 'none';
+      document.getElementById('blocoAgua').style.display = temAgua ? 'block' : 'none';
+      atualizar();
+    }
+
+    function mudarMarca(m) {
+      marcaAgua = m;
+      document.getElementById('btnItatiara').className = 'btn' + (m === 'Itatiara' ? ' ativo-marca' : '');
+      document.getElementById('btnPedra').className = 'btn' + (m === 'Agua da Pedra' ? ' ativo-marca' : '');
+      atualizar();
+    }
+
+    function mudarQtd(tipo, d) {
+      if (tipo === 'gas') {
+        qtdGas = Math.max(1, qtdGas + d);
+        document.getElementById('qtdGas').textContent = qtdGas;
+      } else {
+        qtdAgua = Math.max(1, qtdAgua + d);
+        document.getElementById('qtdAgua').textContent = qtdAgua;
+      }
+      atualizar();
+    }
+
+    function mudarPag(p) {
+      pagAtual = p;
+      document.getElementById('pagPix').className = 'pag-item' + (p === 'Pix' ? ' ativo' : '');
+      document.getElementById('pagCartao').className = 'pag-item' + (p === 'Cartao na entrega' ? ' ativo' : '');
+      document.getElementById('pagDinheiro').className = 'pag-item' + (p === 'Dinheiro na entrega' ? ' ativo' : '');
+      document.getElementById('areaPix').style.display = p === 'Pix' ? 'flex' : 'none';
+      atualizar();
+    }
+
+    function atualizar() {
+      var semValores = temAgua;
+      var aplicaDesconto = (pagAtual === 'Pix') && temGas && !temAgua;
+      var unit = aplicaDesconto ? (VALOR_GAS - DESC_PIX) : VALOR_GAS;
+      var subGas = temGas ? (VALOR_GAS * qtdGas) : 0;
+      var desc = aplicaDesconto ? (DESC_PIX * qtdGas) : 0;
+      var totGas = subGas - desc;
+
+      document.getElementById('seloPixGas').style.display = semValores ? 'none' : 'inline';
+      document.getElementById('precoGasBox').style.display = semValores ? 'none' : 'block';
+      document.getElementById('precoCheio').style.display = aplicaDesconto ? 'block' : 'none';
+      document.getElementById('precoAtual').textContent = moeda(unit);
+
+      document.getElementById('resGasLinha').style.display = (temGas && !semValores) ? 'flex' : 'none';
+      document.getElementById('resGasTexto').textContent = 'Gas P13 (' + qtdGas + 'x)';
+      document.getElementById('resGasValor').textContent = moeda(subGas);
+
+      document.getElementById('resDescLinha').style.display = aplicaDesconto ? 'flex' : 'none';
+      document.getElementById('resDescValor').textContent = '- ' + moeda(desc);
+
+      document.getElementById('resAguaLinha').style.display = temAgua ? 'flex' : 'none';
+      document.getElementById('resAguaTexto').textContent = 'Agua 20L ' + marcaAgua + ' (' + qtdAgua + 'x)';
+
+      document.getElementById('resTotalLinha').style.display = semValores ? 'none' : 'flex';
+      document.getElementById('resTotal').textContent = moeda(totGas);
+    }
+
+    function copiarChave() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CHAVE_PIX);
+      }
+    }
+
+    function pedirZap() {
+      var nome = document.getElementById('nome').value.trim() || 'Cliente';
+      var end = document.getElementById('endereco').value.trim();
+      var obs = document.getElementById('obs').value.trim();
+      var erro = document.getElementById('erroBox');
+
+      if (!end) {
+        erro.style.display = 'block';
+        return;
+      }
+      erro.style.display = 'none';
+
+      var semValores = temAgua;
+      var aplicaDesconto = (pagAtual === 'Pix') && temGas && !temAgua;
+      var unit = aplicaDesconto ? (VALOR_GAS - DESC_PIX) : VALOR_GAS;
+      var totGas = temGas ? (unit * qtdGas) : 0;
+      var fone = MODO_TESTE ? FONE_TESTE : FONE_EMPRESA;
+
+      var msg = 'PEDIDO JR GAS E AGUA\n';
+      if (temGas) {
+        if (semValores) {
+          msg += 'Gas P13 (13kg): ' + qtdGas + ' un.\n';
+        } else {
+          msg += 'Gas P13 (13kg): ' + qtdGas + ' un. (' + moeda(totGas) + ')\n';
+        }
+      }
+      if (temAgua) {
+        msg += 'Agua 20L (' + marcaAgua + '): ' + qtdAgua + ' un.\n';
+      }
+      msg += 'Pagamento: ' + pagAtual + '\n';
+      msg += 'Cliente: ' + nome + '\n';
+      msg += 'Endereco: ' + end + '\n';
+      if (obs) {
+        msg += 'Obs.: ' + obs + '\n';
+      }
+
+      window.location.href = 'https://wa.me/' + fone + '?text=' + encodeURIComponent(msg);
+    }
+
+    atualizar();
+  </script>
+</body>
+</html>
