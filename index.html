@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JR Gás - Pedidos</title>
+  <title>JR Gás e Água - Pedidos</title>
   <style>
     * { box-sizing: border-box; font-family: Arial, sans-serif; }
     body { margin: 0; padding: 0; background: #f4f6f8; color: #1f2937; }
-    .topbar { background: #0f172a; color: #ffffff; padding: 16px; text-align: center; }
-    .topbar h1 { margin: 0; font-size: 20px; }
-    .topbar p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+    .topbar { background: #0f172a; color: #ffffff; padding: 20px 16px; text-align: center; }
+    .topbar h1 { margin: 0; font-size: 24px; }
+    .topbar p { margin: 6px 0 0; font-size: 15px; color: #cbd5e1; }
     .wrap { padding: 16px; }
-    .box { max-width: 480px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    label { display: block; margin-top: 12px; font-weight: bold; font-size: 14px; }
-    input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
-    .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
-    button { padding: 13px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .box { max-width: 480px; margin: 0 auto; background: #ffffff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    label { display: block; margin-top: 16px; font-weight: bold; font-size: 17px; }
+    label:first-child { margin-top: 0; }
+    input, select { width: 100%; padding: 13px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 18px; background: #ffffff; }
+    .btns { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    button { padding: 16px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; }
     .btn-1 { background: #16a34a; color: #ffffff; }
     .btn-2 { background: #0f766e; color: #ffffff; }
-    .btn-copy { background: #0f172a; color: #ffffff; }
-    .resumo { margin-top: 18px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; }
-    textarea.saida { min-height: 150px; font-size: 14px; background: #ffffff; }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <h1>JR Gás</h1>
+    <h1>JR Gás e Água</h1>
     <p>Balneário Cassino - Pedido de Gás P13</p>
   </div>
 
@@ -36,7 +34,7 @@
         <input type="text" id="nome" placeholder="Seu nome" required />
 
         <label for="endereco">Endereço de entrega</label>
-        <input type="text" id="endereco" placeholder="Rua, número, ponto de referência" required />
+        <input type="text" id="endereco" placeholder="Rua, número, referência" required />
 
         <label for="qtdGas">Quantidade de gás P13</label>
         <input type="number" id="qtdGas" min="1" value="1" />
@@ -49,7 +47,7 @@
         </select>
 
         <label for="obs">Observação</label>
-        <input type="text" id="obs" placeholder="Ex: troco, portão, horário" />
+        <input type="text" id="obs" placeholder="Ex: troco, portão" />
 
         <div class="btns">
           <button type="button" class="btn-1" onclick="enviarPedido('53999099459')">
@@ -60,19 +58,10 @@
           </button>
         </div>
       </form>
-
-      <div class="resumo">
-        <label for="mensagemFinal">Mensagem final para WhatsApp</label>
-        <textarea id="mensagemFinal" class="saida" readonly placeholder="O valor já com desconto e a mensagem pronta aparecem aqui ao clicar em 1 ou 2."></textarea>
-        <div class="btns" style="margin-top: 10px;">
-          <button type="button" class="btn-copy" onclick="copiarMensagem()">Copiar mensagem</button>
-        </div>
-      </div>
     </div>
   </div>
 
   <script>
-    // Preco do gas: R$ 150 base, R$ 2 de desconto -> R$ 148 final
     const PRECO_GAS_BASE = 150;
     const DESCONTO_GAS = 2;
     const PRECO_GAS_FINAL = PRECO_GAS_BASE - DESCONTO_GAS; // 148
@@ -84,16 +73,13 @@
       const pagamento = document.getElementById("pagamento").value;
       const obs = document.getElementById("obs").value.trim();
 
-      const descontoTotal = qtdGas * DESCONTO_GAS;
-      const valorFinalGas = qtdGas * PRECO_GAS_FINAL;
+      const valorFinal = qtdGas * PRECO_GAS_FINAL;
 
       let linhas = [
-        "JR Gás - Balneário Cassino",
+        "*JR Gás e Água - Pedido feito*",
         "Cliente: " + nome,
         "Endereço: " + endereco,
-        "Gás P13: " + qtdGas + "x - R$ " + valorFinalGas + " (R$ " + PRECO_GAS_FINAL + " cada c/ R$ " + DESCONTO_GAS + " desc.)",
-        "Desconto aplicado: R$ " + descontoTotal,
-        "Total do pedido: R$ " + valorFinalGas,
+        "Pedido: " + qtdGas + "x Gás P13 - R$ " + valorFinal + " (desconto de R$ 2 por botijão)",
         "Pagamento: " + pagamento
       ];
 
@@ -106,18 +92,8 @@
 
     function enviarPedido(telefone) {
       const texto = montarMensagem();
-      const campoSaida = document.getElementById("mensagemFinal");
-      campoSaida.value = texto;
-
       const url = "https://wa.me/55" + telefone + "?text=" + encodeURIComponent(texto);
       window.open(url, "_blank");
-    }
-
-    function copiarMensagem() {
-      const campoSaida = document.getElementById("mensagemFinal");
-      if (!campoSaida.value.trim()) return;
-      campoSaida.select();
-      document.execCommand("copy");
     }
   </script>
 </body>
