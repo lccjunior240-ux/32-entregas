@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b3b68" />
   <title>JR Gás e Água — Pedido Rápido</title>
-  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --navy-950: #061b30;
       --navy-900: #0b3b68;
       --navy-700: #155fa0;
       --flame: #f97316;
-      --flame-dark: #ea580c;
-      --water: #38bdf8;
       --green: #16a34a;
       --green-dark: #15803d;
       --card: #ffffff;
@@ -33,9 +30,8 @@
       min-height: 100vh;
       background-color: var(--navy-950);
       background-image:
-        radial-gradient(circle at 85% 10%, rgba(249, 115, 22, 0.22), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.20), transparent 45%),
-        url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.5'%3E%3Ccircle cx='90' cy='90' r='54'/%3E%3Ctext x='90' y='86' text-anchor='middle' font-size='22' font-weight='800' fill='%23ffffff' fill-opacity='0.05' stroke='none'%3EJR%3C/text%3E%3Ctext x='90' y='108' text-anchor='middle' font-size='11' font-weight='700' fill='%23ffffff' fill-opacity='0.045' stroke='none'%3EGÁS %26 ÁGUA%3C/text%3E%3C/g%3E%3C/svg%3E");
+        radial-gradient(circle at 85% 10%, rgba(249, 115, 22, 0.24), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.22), transparent 45%);
       color: var(--text);
       padding: 16px;
       display: flex;
@@ -82,16 +78,14 @@
     }
 
     .logo-svg {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       flex-shrink: 0;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
     }
 
     .brand-title {
       font-size: 1.45rem;
       font-weight: 900;
-      letter-spacing: 0.3px;
       line-height: 1.1;
     }
 
@@ -248,7 +242,491 @@
       border-radius: 10px;
       padding: 11px 12px;
       cursor: pointer;
-      transition: 0.15s;
     }
 
-    
+    .pay-option.active {
+      border-color: var(--green);
+      background: #f0fdf4;
+    }
+
+    .pay-left {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .pay-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pay-tag.normal {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .pix-box {
+      background: #ecfdf5;
+      border: 1px dashed #16a34a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+    }
+
+    .btn-copy {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .resumo {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+
+    .resumo-linha {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .resumo-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy-900);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--green-dark);
+    }
+
+    .painel-gestor {
+      display: none;
+      background: #f8fafc;
+      border-top: 2px solid var(--navy-900);
+      padding: 18px;
+    }
+
+    .painel-gestor.open {
+      display: block;
+    }
+
+    .meta-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-700), var(--green));
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .pedido-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .gestor-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sec {
+      flex: 1;
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+    <div class="brand-header">
+      <button type="button" class="btn-gestor" onclick="toggleGestor()">Painel</button>
+
+      <div class="brand-row">
+        <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo JR Gás e Água">
+          <defs>
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#1e3a8a" />
+            </linearGradient>
+            <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#facc15" />
+              <stop offset="55%" stop-color="#f97316" />
+              <stop offset="100%" stop-color="#dc2626" />
+            </linearGradient>
+            <linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+
+          <circle cx="60" cy="60" r="55" fill="url(#shieldGrad)" stroke="#f97316" stroke-width="4" />
+          <path d="M35 76 C24 66, 28 48, 39 36 C38 45, 43 48, 46 42 C52 52, 50 67, 39 76 Z" fill="url(#flameGrad)" />
+          <path d="M84 37 C84 37, 69 55, 69 66 C69 74.5, 75.7 81, 84 81 C92.3 81, 99 74.5, 99 66 C99 55, 84 37, 84 37 Z" fill="url(#dropGrad)" />
+          <rect x="26" y="72" width="68" height="28" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+          <text x="60" y="92" text-anchor="middle" font-size="19" font-weight="900" fill="#0b3b68" letter-spacing="1">JR</text>
+        </svg>
+
+        <div>
+          <div class="brand-title">
+            JR <span class="gas">Gás</span> e <span class="agua">Água</span>
+          </div>
+          <div class="brand-sub">Entrega rápida • Cassino e Rio Grande</div>
+        </div>
+      </div>
+
+      <div class="promo-strip">
+        🔥 Pagou via Pix? Ganha R$ 2,00 de desconto na hora!
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="section-title">1. Escolha seu pedido</div>
+
+      <div class="produto-box">
+        <div class="produto-topo">
+          <div>
+            <div class="produto-nome">Botijão de Gás P13 (13kg)</div>
+            <div class="produto-desc">Troca de vasilhame • Entrega rápida</div>
+          </div>
+          <div class="preco-box">
+            <div class="preco-cheio" id="precoCheioLabel">R$ 144,00</div>
+            <div class="preco-atual" id="precoUnitarioLabel">R$ 142,00</div>
+          </div>
+        </div>
+
+        <div class="qtd-row">
+          <span style="font-weight:700; font-size:0.9rem;">Quantidade:</span>
+          <div class="qtd-controls">
+            <button type="button" class="qtd-btn" onclick="alterarQtd(-1)">−</button>
+            <span class="qtd-valor" id="qtdDisplay">1</span>
+            <button type="button" class="qtd-btn" onclick="alterarQtd(1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">2. Forma de Pagamento</div>
+      <div class="pagamento-grid">
+        <div class="pay-option active" id="opt-pix" onclick="selecionarPagamento('Pix')">
+          <span class="pay-left">💠 Pix (Com R$ 2 de desconto)</span>
+          <span class="pay-tag">R$ 142,00 / un</span>
+        </div>
+
+        <div class="pay-option" id="opt-cartao" onclick="selecionarPagamento('Cartão na entrega')">
+          <span class="pay-left">💳 Cartão (Entregador leva maquininha)</span>
+          <span class="pay-tag normal">R$ 144,00 / un</span>
+        </div>
+
+        <div class="pay-option" id="opt-dinheiro" onclick="selecionarPagamento('Dinheiro na entrega')">
+          <span class="pay-left">💵 Dinheiro na entrega</span>
+          <span class="pay-tag normal">R$ 144,00 / un</span>
+        </div>
+      </div>
+
+      <div class="pix-box" id="pixBox">
+        <div>
+          <strong>Chave Pix:</strong><br />
+          <span id="chavePixTexto">53 99909-9459</span>
+        </div>
+        <button type="button" class="btn-copy" onclick="copiarPix()">Copiar Pix</button>
+      </div>
+
+      <div class="section-title" style="margin-top:16px;">3. Dados para Entrega</div>
+
+      <div class="field">
+        <label for="nomeCliente">Seu Nome</label>
+        <input type="text" id="nomeCliente" placeholder="Ex.: João Silva" />
+      </div>
+
+      <div class="field">
+        <label for="enderecoCliente">Endereço completo e Bairro *</label>
+        <input type="text" id="enderecoCliente" placeholder="Rua, número, complemento e bairro" />
+      </div>
+
+      <div class="field">
+        <label for="obsCliente">Observação / Troco (opcional)</label>
+        <input type="text" id="obsCliente" placeholder="Ex.: Portão azul / Troco para R$ 200" />
+      </div>
+
+      <div class="resumo">
+        <div class="resumo-linha">
+          <span>Botijão P13 (<span id="resumoQtd">1</span>x)</span>
+          <span id="resumoSubtotal">R$ 144,00</span>
+        </div>
+        <div class="resumo-linha" id="linhaDesconto" style="color:#16a34a; font-weight:700;">
+          <span>Desconto Pix (R$ 2,00/un)</span>
+          <span id="resumoDesconto">- R$ 2,00</span>
+        </div>
+        <div class="resumo-total">
+          <span>Total a pagar</span>
+          <span id="resumoTotal">R$ 142,00</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-whatsapp" onclick="enviarPedidoWhatsApp()">
+        📲 Pedir Agora pelo WhatsApp
+      </button>
+    </div>
+
+    <div class="painel-gestor" id="painelGestor">
+      <div class="section-title">📊 Controle de Vendas & Meta (JR)</div>
+
+      <div class="meta-card">
+        <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
+          <span><strong>Vendidos pelo link:</strong> <span id="totalBotijoesVendidos">0</span> un.</span>
+          <span><strong>Meta:</strong> 200 un.</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="barraMeta"></div>
+        </div>
+        <div style="font-size:0.8rem; color:#475569;" id="textoMetaStatus">
+          Faltam 200 botijões para atingir a meta base.
+        </div>
+      </div>
+
+      <div id="listaPedidosGestor"></div>
+
+      <div class="gestor-actions">
+        <button type="button" class="btn-sec" onclick="exportarCSV()">📥 Baixar CSV</button>
+        <button type="button" class="btn-sec" onclick="limparTestes()" style="color:#b91c1c;">🗑️ Limpar Testes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TELEFONE_TESTE_HOJE = "5553999089980";
+    const TELEFONE_EMPRESA    = "5553999099459";
+    const MODO_TESTE_ATIVO    = true;
+
+    const TELEFONE_WHATSAPP = MODO_TESTE_ATIVO ? TELEFONE_TESTE_HOJE : TELEFONE_EMPRESA;
+    const CHAVE_PIX_EMPRESA = "53999099459";
+    const PRECO_CHEIO = 144.00;
+    const DESCONTO_PIX = 2.00;
+    const META_BOTIJOES = 200;
+    const STORAGE_KEY = "jr_gas_pedidos_v2";
+
+    let quantidade = 1;
+    let formaPagamento = "Pix";
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function alterarQtd(delta) {
+      quantidade = Math.max(1, quantidade + delta);
+      document.getElementById("qtdDisplay").textContent = quantidade;
+      atualizarValores();
+    }
+
+    function selecionarPagamento(tipo) {
+      formaPagamento = tipo;
+      document.getElementById("opt-pix").classList.toggle("active", tipo === "Pix");
+      document.getElementById("opt-cartao").classList.toggle("active", tipo === "Cartão na entrega");
+      document.getElementById("opt-dinheiro").classList.toggle("active", tipo === "Dinheiro na entrega");
+      document.getElementById("pixBox").style.display = tipo === "Pix" ? "flex" : "none";
+      atualizarValores();
+    }
+
+    function atualizarValores() {
+      const ehPix = formaPagamento === "Pix";
+      const unitario = ehPix ? (PRECO_CHEIO - DESCONTO_PIX) : PRECO_CHEIO;
+      const subtotal = PRECO_CHEIO * quantidade;
+      const descontoTotal = ehPix ? (DESCONTO_PIX * quantidade) : 0;
+      const total = subtotal - descontoTotal;
+
+      document.getElementById("precoCheioLabel").style.display = ehPix ? "block" : "none";
+      document.getElementById("precoUnitarioLabel").textContent = formatarMoeda(unitario);
+      document.getElementById("resumoQtd").textContent = quantidade;
+      document.getElementById("resumoSubtotal").textContent = formatarMoeda(subtotal);
+      document.getElementById("linhaDesconto").style.display = ehPix ? "flex" : "none";
+      document.getElementById("resumoDesconto").textContent = "- " + formatarMoeda(descontoTotal);
+      document.getElementById("resumoTotal").textContent = formatarMoeda(total);
+    }
+
+    function copiarPix() {
+      navigator.clipboard.writeText(CHAVE_PIX_EMPRESA).then(() => {
+        alert("Chave Pix copiada: " + CHAVE_PIX_EMPRESA);
+      });
+    }
+
+    function gerarCodigoPedido() {
+      const pedidos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const numero = String(pedidos.length + 1).padStart(3, "0");
+      return `JRG-${numero}`;
+    }
+
+    function enviarPedidoWhatsApp() {
+      const nome = document.getElementById("nomeCliente").value.trim() || "Cliente";
+      const endereco = document.getElementById("enderecoCliente").value.trim();
+      const obs = document.getElementById("obsCliente").value.trim();
+
+      if (!endereco) {
+        alert("Por favor, informe o endereço e bairro para entrega.");
+        document.getElementById("enderecoCliente").focus();
+        return;
+      }
+
+      const ehPix = formaPagamento === "Pix";
+      const unitario = ehPix ? (PRECO_CHEIO - DESCONTO_PIX) : PRECO_CHEIO;
+      const total = unitario * quantidade;
+      const codigo = gerarCodigoPedido();
+      const agora = new Date().toLocaleString("pt-BR");
+
+      const pedidos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      pedidos.unshift({
+        codigo,
+        data: agora,
+        nome,
+        endereco,
+        quantidade,
+        pagamento: formaPagamento,
+        total
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pedidos));
+      renderizarGestor();
+
+      let texto = `*PEDIDO JR GÁS E ÁGUA* 🔥💧\n`;
+      texto += `*Código:* ${codigo}\n`;
+      texto += `------------------------------\n`;
+      texto += `*Produto:* Botijão Gás P13 (13kg)\n`;
+      texto += `*Quantidade:* ${quantidade} un.\n`;
+      texto += `*Pagamento:* ${formaPagamento}\n`;
+      if (ehPix) {
+        texto += `*Desconto Pix:* R$ 2,00/un aplicado\n`;
+      }
+      texto += `*Total:* ${formatarMoeda(total)}\n`;
+      texto += `------------------------------\n`;
+      texto += `*Cliente:* ${nome}\n`;
+      texto += `*Endereço:* ${endereco}\n`;
+      if (obs) {
+        texto += `*Obs.:* ${obs}\n`;
+      }
+
+      const url = `https://wa.me/${TELEFONE_WHATSAPP}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank");
+    }
+
+    function toggleGestor() {
+      const painel = document.getElementById("painelGestor");
+      painel.classList.toggle("open");
+      renderizarGestor();
+    }
+
+    function renderizarGestor() {
+      const pedidos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const totalBotijoes = pedidos.reduce((acc, p) => acc + Number(p.quantidade || 0), 0);
+      const pct = Math.min(100, Math.round((totalBotijoes / META_BOTIJOES) * 100));
+      const faltam = Math.max(0, META_BOTIJOES - totalBotijoes);
+
+      document.getElementById("totalBotijoesVendidos").textContent = totalBotijoes;
+      document.getElementById("barraMeta").style.width = pct + "%";
+      document.getElementById("textoMetaStatus").textContent =
+        faltam > 0
+          ? `Progresso: ${pct}% — Faltam ${faltam} botijões para a meta de ${META_BOTIJOES}.`
+          : `Meta de ${META_BOTIJOES} botijões atingida! (${pct}%)`;
+
+      const lista = document.getElementById("listaPedidosGestor");
+      if (pedidos.length === 0) {
+        lista.innerHTML = `<p style="font-size:0.82rem; color:#64748b;">Nenhum pedido registrado ainda.</p>`;
+        return;
+      }
+
+      lista.innerHTML = pedidos.slice(0, 15).map(p => `
+        <div class="pedido-item">
+          <strong>${p.codigo}</strong> • ${p.quantidade}x P13 • ${formatarMoeda(p.total)} (${p.pagamento})<br/>
+          <span style="color:#475569;">${p.nome} — ${p.endereco}</span><br/>
+          <span style="color:#94a3b8; font-size:0.75rem;">${p.data}</span>
+        </div>
+      `).join("");
+    }
+
+    function exportarCSV() {
+      const pedidos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!pedidos.length) {
+        alert("Não há pedidos para exportar.");
+        return;
+      }
+      const cabecalho = "Codigo;Data;Cliente;Endereco;Quantidade;Pagamento;Total\n";
+      const linhas = pedidos.map(p =>
+        `${p.codigo};"${p.data}";"${p.nome}";"${p.endereco}";${p.quantidade};"${p.pagamento}";${p.total.toFixed(2).replace(".", ",")}`
+      ).join("\n");
+
+      const blob = new Blob(["\uFEFF" + cabecalho + linhas], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "vendas-jr-gas.csv";
+      link.click();
+    }
+
+    function limparTestes() {
+      if (confirm("Deseja apagar os pedidos de teste salvos neste aparelho?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderizarGestor();
+      }
+    }
+
+    atualizarValores();
+    renderizarGestor();
+  </script>
+</body>
+</html>
