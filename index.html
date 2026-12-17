@@ -1,105 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JR Gás e Água - Pedidos</title>
-  <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; padding: 0; background: #f4f6f8; color: #1f2937; }
-    .topbar { background: #0f172a; color: #ffffff; padding: 20px 16px; text-align: center; }
-    .topbar h1 { margin: 0; font-size: 24px; }
-    .topbar p { margin: 6px 0 0; font-size: 15px; color: #cbd5e1; }
-    .wrap { padding: 16px; }
-    .box { max-width: 480px; margin: 0 auto; background: #ffffff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    label { display: block; margin-top: 16px; font-weight: bold; font-size: 17px; }
-    label:first-child { margin-top: 0; }
-    input, select { width: 100%; padding: 13px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 18px; background: #ffffff; }
-    .btns { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
-    button { padding: 16px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; }
-    .btn-1 { background: #16a34a; color: #ffffff; }
-    .btn-2 { background: #0f766e; color: #ffffff; }
-    .alerta-confirmar { margin-top: 10px; padding: 12px 14px; background: #fef3c7; border-left: 5px solid #d97706; border-radius: 8px; color: #78350f; font-size: 16px; font-weight: bold; line-height: 1.4; }
-  </style>
-</head>
-<body>
-  <div class="topbar">
-    <h1>JR Gás e Água</h1>
-    <p>Balneário Cassino - Pedido de Gás P13</p>
-  </div>
-
-  <div class="wrap">
-    <div class="box">
-      <form id="formPedido">
-        <label for="nome">Nome do cliente</label>
-        <input type="text" id="nome" placeholder="Seu nome" required />
-
-        <label for="endereco">Endereço de entrega</label>
-        <input type="text" id="endereco" placeholder="Rua, número, referência" required />
-
-        <label for="qtdGas">Quantidade de gás P13</label>
-        <input type="number" id="qtdGas" min="1" value="1" />
-
-        <label for="pagamento">Pagamento</label>
-        <select id="pagamento">
-          <option value="Pix (53991640678)">Pix (53991640678)</option>
-          <option value="Dinheiro">Dinheiro</option>
-          <option value="Cartão">Cartão</option>
-        </select>
-
-        <label for="obs">Observação</label>
-        <input type="text" id="obs" placeholder="Ex: troco, portão" />
-
-        <div class="btns">
-          <button type="button" class="btn-1" onclick="enviarPedido('53999099459')">
-            1. Enviar pedido para o depósito
-          </button>
-          <button type="button" class="btn-2" onclick="enviarPedido('53999089980')">
-            2. Confirmar pedido
-          </button>
-        </div>
-
-        <div class="alerta-confirmar">
-          Atenção: sempre apertar Confirmar pedido. Mesmo após enviar para o depósito e voltar para esta tela, aperte sempre em Confirmar pedido.
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const PRECO_GAS_BASE = 150;
-    const DESCONTO_GAS = 2;
-    const PRECO_GAS_FINAL = PRECO_GAS_BASE - DESCONTO_GAS; // 148
-
-    function montarMensagem() {
-      const nome = document.getElementById("nome").value.trim() || "Não informado";
-      const endereco = document.getElementById("endereco").value.trim() || "Não informado";
-      const qtdGas = Math.max(1, parseInt(document.getElementById("qtdGas").value, 10) || 1);
-      const pagamento = document.getElementById("pagamento").value;
-      const obs = document.getElementById("obs").value.trim();
-
-      const valorFinal = qtdGas * PRECO_GAS_FINAL;
-
-      let linhas = [
-        "*JR Gás e Água - Pedido feito*",
-        "Cliente: " + nome,
-        "Endereço: " + endereco,
-        "Pedido: " + qtdGas + "x Gás P13 - R$ " + valorFinal + " (desconto de R$ 2 por botijão)",
-        "Pagamento: " + pagamento
-      ];
-
-      if (obs) {
-        linhas.push("Obs.: " + obs);
-      }
-
-      return linhas.join("\n");
-    }
-
-    function enviarPedido(telefone) {
-      const texto = montarMensagem();
-      const url = "https://wa.me/55" + telefone + "?text=" + encodeURIComponent(texto);
-      window.open(url, "_blank");
-    }
-  </script>
-</body>
-</html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carros em Rio Grande — Indicação do Júnior</title>
+<style>body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#17202a}header{background:#0b3d91;color:#fff;padding:24px 16px;text-align:center}header h1{margin:0 0 8px;font-size:30px}header p{margin:4px 0}.aviso{background:#fff3cd;padding:14px 16px;text-align:center;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;max-width:900px;margin:auto}@media(max-width:560px){.grid{grid-template-columns:1fr}}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px #0002}.card h2{font-size:19px;margin:0 0 14px}a{display:block;text-align:center;text-decoration:none;font-weight:bold;border-radius:10px;padding:13px;margin-top:9px}.fotos{background:#e8eef7;color:#0b3d91}.zap{background:#1faa55;color:#fff}footer{text-align:center;padding:22px 16px 34px}</style></head>
+<body><header><h1>🚗 Carros em Rio Grande</h1><p><strong>Renove Multimarcas</strong></p><p>Av. Presidente Vargas, 936 — Rio Grande/RS</p><p>Financiamento facilitado • Aceitamos seu carro no negócio</p></header>
+<div class="aviso">Indicação do Júnior • Preço, venda, financiamento e garantia direto com a loja</div>
+<main class="grid"><div class="card"><h2>Volkswagen Polo 2009 1.6 completo</h2><a class="fotos" href="https://www.instagram.com/p/Dg8XRdxhN0n/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Volkswagen%20Polo%202009%201.6%20completo." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Volkswagen Fox 2010 1.0</h2><a class="fotos" href="https://www.instagram.com/p/Dg3SbriBIJ-/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Volkswagen%20Fox%202010%201.0." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Volkswagen Gol G5 2012 1.0</h2><a class="fotos" href="https://www.instagram.com/p/Dg3SLMnhXq9/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Volkswagen%20Gol%20G5%202012%201.0." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Ford Ka 2013 1.0</h2><a class="fotos" href="https://www.instagram.com/p/DgyXYDphRpg/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Ford%20Ka%202013%201.0." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Chevrolet Celta LS 2012 1.0</h2><a class="fotos" href="https://www.instagram.com/p/DgxfmIXhvG-/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Chevrolet%20Celta%20LS%202012%201.0." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Ford Ka 2020 1.0 completo</h2><a class="fotos" href="https://www.instagram.com/p/DgxS08aB0dr/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Ford%20Ka%202020%201.0%20completo." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Citroën C3 GLX 2012 1.4 completo</h2><a class="fotos" href="https://www.instagram.com/p/DgtHaPeMuRQ/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Citro%C3%ABn%20C3%20GLX%202012%201.4%20completo." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Chevrolet Sonic LT 2013 1.6</h2><a class="fotos" href="https://www.instagram.com/p/DgtFd71Ms_w/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Chevrolet%20Sonic%20LT%202013%201.6." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Nissan Sentra 2012 automático completo</h2><a class="fotos" href="https://www.instagram.com/p/Dgs5DViMC6V/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Nissan%20Sentra%202012%20autom%C3%A1tico%20completo." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Volkswagen Fox 2005 1.0 completo</h2><a class="fotos" href="https://www.instagram.com/p/DgkvZ9zhhQR/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Volkswagen%20Fox%202005%201.0%20completo." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Chevrolet Celta 2013 1.0 completo</h2><a class="fotos" href="https://www.instagram.com/p/DgkvLe6BOWF/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Chevrolet%20Celta%202013%201.0%20completo." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Renault Clio 2001 1.0</h2><a class="fotos" href="https://www.instagram.com/p/DgftprqB5dj/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Renault%20Clio%202001%201.0." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Volkswagen Gol G4 2013 1.0</h2><a class="fotos" href="https://www.instagram.com/p/Dgc--kxhTMS/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Volkswagen%20Gol%20G4%202013%201.0." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+<div class="card"><h2>Honda CG 160 Titan 2024 (moto)</h2><a class="fotos" href="https://www.instagram.com/p/DgdxtpRhpkn/" target="_blank" rel="noopener">Ver fotos</a><a class="zap" href="https://wa.me/5553991843211?text=Ol%C3%A1%21%20Vim%20pela%20indica%C3%A7%C3%A3o%20do%20J%C3%BAnior%20e%20quero%20saber%20o%20pre%C3%A7o%20do%20Honda%20CG%20160%20Titan%202024%20%28moto%29." target="_blank" rel="noopener">Consultar preço no WhatsApp</a></div>
+</main>
+<footer><p>Não achou o carro que procura? Chama a loja no botão de qualquer veículo e fala que veio pela indicação do Júnior.</p><p><strong>Fechou negócio? Manda uma foto pro Júnior 📸</strong></p></footer>
+</body></html>
